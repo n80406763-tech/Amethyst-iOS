@@ -1,0 +1,11 @@
+﻿name: Probe macos labels
+on: workflow_dispatch
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-13, macos-14, macos-15, macos-14-large, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: uname -m; sysctl -n hw.ncpu; ls /Applications | head -5
